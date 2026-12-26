@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it as below."
+type: software
+title: "All-Power Ranked CRT Lower Bounds, Exact k=4 D=5 Karp Potential Duals (7 r4(N) <= 4N + 16), Exact 2D Corners c2(Z/7Z) = 22, and the Infinite Non-Abelian Three-Way 3-AP Chasm in Zero-Mathlib Lean 4"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/erdos-142-allpower-crt-r4-k4d5-c2z7-and-nonabelian-3ap"
+url: "https://0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "Furstenberg-Sarkozy theorem"
+  - "Krachun-Naslund ranked CRT"
+  - "Szemeredi theorem"
+  - "D-flow Karp potential dual"
+  - "Ajtai-Szemeredi corners"
+  - "non-abelian 3-AP"
+  - "Lean 4"
+  - "zero-Mathlib"

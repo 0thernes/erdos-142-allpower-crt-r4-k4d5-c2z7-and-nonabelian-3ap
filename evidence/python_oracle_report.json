@@ -1,0 +1,33 @@
+{
+  "ast_zero_float_zero_div": true,
+  "pillar1": {
+    "r4_109_120": true,
+    "r4_beats_p17": true,
+    "r6_18_19": true,
+    "r3_91_137_159": true
+  },
+  "pillar2": {
+    "k4_d5_valid_states": 12903,
+    "h0": 16,
+    "beta4_5_6": "4/7",
+    "beta3_4_to_8": "4/9",
+    "beta5_1_to_4": "4/5"
+  },
+  "pillar3": {
+    "c2_z7_exact": 22,
+    "bnb_nodes": 798
+  },
+  "pillar4": {
+    "groups_checked": 13,
+    "witnesses_verified": 39
+  },
+  "lean_hygiene": {
+    "proof_files": 10,
+    "proof_lines": 6674,
+    "forbidden_hits": 0
+  },
+  "negative_kernel_tamper": {
+    "tamper_rejected": true,
+    "exit_code": 1
+  }
+}

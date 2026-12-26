@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "challenge_namespace": "Wave9Sovereign.Challenge",
+  "solution_namespace": "Wave9Sovereign.Solution",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorems": [
+    "C1_fourth_power_crt_allN_109_120",
+    "C2_fourth_power_beats_prime_ruzsa_p17",
+    "C3_sixth_power_crt_allN_18_19",
+    "C4_cubic_composite_91_allN_137_159",
+    "C5_fermat_prime_oriented_chain",
+    "C6_r4_allN_le_4_div_7_plus_16",
+    "C7_dflow_exact_plateaus",
+    "C8_exact_corners2d_z7",
+    "C9_corners_crt_supermultiplicative",
+    "C10_odd_order_ss_iff_eqne",
+    "C11_dihedral_three_way_chasm_all_m",
+    "C12_nonabelian_classification"
+  ]
+}

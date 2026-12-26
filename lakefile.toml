@@ -1,0 +1,19 @@
+name = "wave9_sovereign"
+version = "1.0.0"
+defaultTargets = ["Wave9Sovereign", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Wave9Sovereign"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

@@ -1,0 +1,428 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\_\do\/\do\-\do\.}%
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\code}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+\emergencystretch=2em
+
+\title[All-Power CRT, $7r_4(N)\le 4N+16$, $c_2(\Z/7\Z)=22$, and Non-Abelian 3-APs]{%
+  All-Power Ranked CRT Lower Bounds, Exact $k=4, D=5$ Karp Potential Duals,\\
+  Exact 2D Corners $c_2(\Z/7\Z)=22$, and the Infinite Non-Abelian\\
+  Three-Way 3-AP Chasm in Zero-Mathlib Lean~4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+  Code repository: \url{https://github.com/0thernes/erdos-142-allpower-crt-r4-k4d5-c2z7-and-nonabelian-3ap}.
+  This manuscript is not peer reviewed. Erd\H{o}s Problem~\#142 (\$10{,}000) and all grand open
+  conjectures discussed herein remain open worldwide.}
+
+\date{December 26, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present \code{Wave9Sovereign}, a self-contained, zero-Mathlib Lean~4.36.0 formalization
+establishing four independent quantitative and structural theorems across central problems
+adjacent to Erd\H{o}s Problem~\#142, verified strictly on Lean's core kernel
+(\code{autoImplicit = false}, \code{warningAsError = true}, zero \code{sorry}, zero
+\code{admit}, zero \code{native\_decide}, zero custom axioms, and independent
+\code{leanchecker --fresh} replay plus an AST-audited zero-float integer Python oracle):
+\begin{enumerate}
+  \item \textbf{All-Power ($r\ge 2$) Ranked CRT Lower Bounds:} We generalize the
+    Krachun--Naslund ranked Chinese Remainder Theorem amplification engine to arbitrary
+    powers $r\ge 2$, unifying prime-power ($p^e$, $1\le e\le r$) and squarefree semiprime
+    free-digit lifts, proving a universal Fermat-prime oriented chain theorem ($p=r+1$ prime),
+    and introducing a scaled tiny-vector amplification criterion requiring only a single
+    compact integer inequality. Instantiating eight coprime moduli
+    $(16,5,13,29,37,53,61,109)$ yields an unconditional all-$N$ fourth-power-difference-free
+    lower bound $N^{109}\le (Q\cdot |T|)^{120}$ ($\alpha_4 \ge 109/120 = 0.908333\dots$),
+    strictly surpassing the optimal undirected single-prime Ruzsa bound
+    ($p=17$, $\approx 0.9081031$). We likewise certify unconditional all-$N$ bounds
+    $\alpha_6 \ge 18/19$ (ten coprime moduli) and $\alpha_3 \ge 137/159$
+    (squarefree composite $m=91=7\cdot 13$).
+  \item \textbf{Universal Karp Potential Duality \& $7r_4(N)\le 4N+16$:} We formalize an
+    all-$k$ rolling-window Karp potential dual engine and certify a self-inductive
+    $12{,}903$-state potential across all $32{,}768$ $15$-bit windows for $k=4, D=5$
+    ($h(0)=16$), proving unconditionally that every $4$-AP-free $A\subseteq [0,N)$ obeys
+    $7|A|\le 4N+16$ for all $N\ge 0$ (strictly sharpening $29r_4(N)\le 17N+29$ in both
+    slope $4/7<17/29$ and additive constant $16<29$) and matching the period-$7$ witness
+    $0111010$ to establish exact $\beta_4(5)=\beta_4(6)=4/7$, alongside exact plateaus
+    $\beta_3(4..8)=4/9$ and $\beta_5(1..4)=4/5$.
+  \item \textbf{Pure-Kernel Exact $c_2(\Z/7\Z)=22$ \& All-Dimension CRT Supermultiplicativity:}
+    We prove $c_d(\Z/(mn)\Z)\ge c_d(\Z/m\Z)\cdot c_d(\Z/n\Z)$ for all $d\ge 1$ and coprime
+    $m,n>1$, and resolve the exact $2$D corner number $c_2(\Z/7\Z)=22$ via an explicit
+    $22$-point witness and a proved-sound $\mathrm{AGL}(1,7)$ $5$-orbit branch-and-bound
+    upper bound ($798$ nodes, zero \code{native\_decide}).
+  \item \textbf{Infinite Non-Abelian Three-Way 3-AP Chasm \& Odd-Order Equivalence:}
+    Proving Lagrange's power theorem $x^{|G|}=e$ from scratch without Mathlib, we show that
+    squaring is injective in every odd-order finite group, forcing Sanders--Sabatini
+    3-AP-freeness ($ac=b^2\Rightarrow a=b=c$) to coincide with distinct-endpoint
+    3-AP-freeness ($a\neq c\Rightarrow ac\neq b^2$). In sharp contrast, on every dihedral
+    group $D_{2m}$ ($m\ge 3$) we prove a permanent three-way chasm:
+    $r_3^{\mathrm{SS}}(D_{2m})\le 1+r_3(\Z/m\Z)$, exact equality
+    $r_3^{\mathrm{prog}}(D_{2m})=2r_3(\Z/m\Z)$, and linear density
+    $r_3^{\mathrm{eq}\neq}(D_{2m})\ge m+1$ ($\ge m+2$ for even $m\ge 4$), together with a
+    $13$-group witness table across orders $6$ through $21$ ($39$ kernel-checked witnesses).
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Epistemic Scope}
+
+Quantitative density problems in additive combinatorics---ranging from Szemer\'edi's theorem
+on $k$-term arithmetic progressions~\cite{szemeredi1975sets}, to Furstenberg--S\'ark\"ozy
+power-difference avoidance~\cite{furstenberg1977ergodic,sarkozy1978difference,ruzsa1984difference},
+Ajtai--Szemer\'edi corners~\cite{ajtai1974sets}, and non-Abelian three-term
+progressions~\cite{sanders2011roth,sabatini2026progression}---form an interconnected research landscape surrounding
+Erd\H{o}s Problem~\#142. While large formalization libraries such as Mathlib offer powerful
+abstractions, keeping the formal trust base strictly minimal (zero Mathlib, zero
+\code{native\_decide}, zero custom axioms, and pure-integer arithmetic without real-number
+approximations) enables rapid independent kernel replay and auditability.
+
+\medskip
+\noindent\textbf{Honest Epistemic Boundaries.}
+Erd\H{o}s Problem~\#142 (\$10{,}000), Erd\H{o}s Problem~\#3, the asymptotic decay rates of
+$r_k(N)$ for all $k\ge 3$, the optimal power-difference-free exponents $\alpha_r$ for $r\ge 2$,
+and the asymptotic corner numbers $c_d(\Z/N\Z)$ remain \emph{open worldwide}. Zero
+($0/1{,}900$) grand Mega-Atlas problems are retired by this work, and this preprint has not
+undergone formal journal peer review. All results herein are verified strictly within the
+exact scopes listed in Table~\ref{tab:summary}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the four zero-Mathlib Lean~4.36.0 pillars in \code{Wave9Sovereign}.}
+\label{tab:summary}
+\footnotesize
+\begin{tabular}{@{}cp{7.4cm}ll@{}}
+\toprule
+Pillar & Core Theorem / Record & Lean Module & Targets \\
+\midrule
+1 & All-$r\ge 2$ ranked CRT; $\alpha_4\ge \frac{109}{120}>0.9081031$; $\alpha_6\ge\frac{18}{19}$; $\alpha_3\ge\frac{137}{159}$ & \code{AllPowerSarkozyCRT} & \code{C1}--\code{C5} \\
+2 & All-$k$ Karp dual; $7r_4(N)\le 4N+16$; $\beta_4(5..6)=\frac{4}{7}$, $\beta_3(4..8)=\frac{4}{9}$ & \code{DFlowK4D5} & \code{C6}--\code{C7} \\
+3 & Exact $c_2(\Z/7\Z)=22$ ($798$-node B\&B); all-$d$ coprime CRT lift & \code{CornersExactZ7AndCRT} & \code{C8}--\code{C9} \\
+4 & Odd-order $\mathrm{SS}\Leftrightarrow\mathrm{Eq}_{\neq}$; all-$m$ $D_{2m}$ 3-way chasm; $13$ groups & \code{NonAbelianThreeWayChasm} & \code{C10}--\code{C12} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Pillar 1: All-Power ($r\ge 2$) Ranked CRT Lower Bounds}
+
+For an integer exponent $r\ge 1$, a list $A\subset\N$ is \emph{$r$-th-power-difference-free}
+(\code{PowDiffFree r A}) if $x + t^r \neq y$ for all $x,y\in A$ and $t>0$. Ruzsa~\cite{ruzsa1984difference}
+and Lewko~\cite{lewko2015improved} established polynomial lower bounds for $r=2$ via
+base-$m^2$ digit expansions; Krachun~\cite{krachun2026sarkozy} and subsequent interval-moment
+refinements (formalized for $r=2$ in~\cite{donahue2026wave8crowns}) broke the single-modulus
+barrier by combining oriented residue chains across coprime moduli via additive rank heights.
+
+\begin{definition}[Ranked $r$-th-Power Alphabet]
+A \emph{ranked $r$-th-power alphabet} modulo $b>1$ (\code{RankedPowAlphabet r b}) consists of a
+duplicate-free set $S\subseteq \{0,\dots,b-1\}$ and a rank map $\rho:\N\to\{0,\dots,h-1\}$
+($h\ge 1$) such that whenever $x,y\in S$ satisfy $y\neq x$ and $(x+t^r)\bmod b = y$ for some
+$t\in\N$, we have $\rho(x) < \rho(y)$.
+\end{definition}
+
+Using elementary zero-Mathlib divisibility cancellation $m^r\mid t^r\Rightarrow m\mid t$
+(\code{dvd\_of\_pow\_dvd\_pow}) and explicit Bezout/CRT reconstruction (\code{crtPair}), we
+prove the full all-power ranked CRT pipeline:
+
+\begin{theorem}[All-Power Ranked CRT \& Tiny-Vector Scaled Amplification]
+Let $r\ge 1$.
+\begin{enumerate}
+  \item \emph{Rank Reversal (\code{reverse\_rank\_powdiff\_free}):} Every
+    \code{RankedPowAlphabet r b} yields a literal \code{PowDiffFree r} subset
+    $T\subseteq [0,bh)$ of cardinality $|S|$ via $x\mapsto x + b(h-1-\rho(x))$.
+  \item \emph{Additive-Height CRT Gluing (\code{crt\_glue\_ranked\_pow}):} Gluing coprime
+    alphabets of moduli $b_1,b_2$, sizes $|S_1|,|S_2|$, and heights $h_1,h_2$ yields a
+    ranked alphabet of modulus $b_1b_2$, size $|S_1||S_2|$, and height $h_1+h_2-1$.
+  \item \emph{Unified Prime-Power \& Semiprime Free-Digit Lifts}\\
+    (\code{prime\_power\_chain\_free\_digit\_lift\_pow},
+    \code{semiprime\_set\_free\_digit\_lift\_pow}):
+    For any prime $p$ and $1\le e\le r$, any ascending $r$-th-power chain $C\subseteq \Z/p^e\Z$
+    lifts via $p^{r-e}$ free digits to a \code{RankedPowAlphabet r (p\textasciicircum r)} of size
+    $p^{r-e}|C|$ and height $|C|$. For any distinct primes $p,q$, any undirected
+    $r$-th-power-difference-free $S\subseteq \Z/(pq)\Z$ lifts to modulus $(pq)^r$, size
+    $(pq)^{r-1}|S|$, and height $1$.
+  \item \emph{Universal Fermat-Prime Chains} (\code{fermat\_prime\_oriented\_chain}):
+    Whenever $p=r+1$ is prime ($r\ge 2$), Fermat's Little Theorem implies $t^r\equiv 1\pmod p$
+    for $p\nmid t$, so $\{0,1,\dots,r-1\}$ lifts to size $p^{r-1}r$ and height $r$.
+  \item \emph{Tiny-Vector Scaled Amplification} (\code{tiny\_vector\_crt\_amplification}):
+    Given $k\ge 1$ pairwise-coprime components $(m_i, A_i, a_i)$ ($A_i$ mod $m_i^r$, $a_i\ge 1$)
+    with height cap $B\ge 1$ obeying $h_i^{a_i}\le B$ for all $i$, define
+    $M_1 = \prod_i m_i^{a_i}$ and $Q_1 = \prod_i |S_i|^{a_i}$. If
+    \begin{equation}\label{eq:tinyvec}
+      (M_1^r \cdot B)^p < Q_1^q,
+    \end{equation}
+    then scaling every exponent $a_i\mapsto t a_i$ yields $M_t=M_1^t$, $Q_t=Q_1^t$, and
+    $H_t\le k B^t$; pure-$\N$ exponential domination (\code{exp\_beats\_const\_nat}) finds
+    $t\ge 1$ swallowing $k^p$, yielding an explicit $Q>0$ such that for \emph{every} $N\ge 1$
+    there exists $T\subseteq [0,N)$ with \code{PowDiffFree r T} and $N^p\le (Q\cdot |T|)^q$.
+\end{enumerate}
+\end{theorem}
+
+The tiny-vector scaling device~\eqref{eq:tinyvec} eliminates million-bit integer certificates
+and makes multi-modulus lower bounds kernel-checkable in seconds:
+
+\begin{theorem}[Unconditional All-$N$ Power-Difference-Free Bounds for $r=4,6,3$]
+\label{thm:allpower-records}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Fourth Powers ($r=4$):}
+    Using the $8$ coprime moduli $(2^4,\allowbreak 5,\allowbreak 13,\allowbreak 29,\allowbreak 37,\allowbreak 53,\allowbreak 61,\allowbreak 109)$ with ascending
+    chain lengths $(15,\allowbreak 4,\allowbreak 7,\allowbreak 12,\allowbreak 13,\allowbreak 16,\allowbreak 16,\allowbreak 20)$, exponents $(26,\allowbreak 52,\allowbreak 37,\allowbreak 29,\allowbreak 28,\allowbreak 26,\allowbreak 26,\allowbreak 24)$, and
+    $B=2^{104}$, inequality~\eqref{eq:tinyvec} holds at $(p,q)=(109,120)$
+    (\code{fourth\_power\_crt\_allN\_109\_120}), yielding an explicit $Q>0$ such that every
+    $N\ge 1$ admits a $4$th-power-difference-free $T\subseteq [0,N)$ with
+    \[
+      N^{109} \le (Q\cdot |T|)^{120}.
+    \]
+    Moreover, $(17^3\cdot 6)^{120} < (17^4)^{109}$ (proved as
+    \code{fourth\_power\_109\_120\_beats\_best\_prime\_ruzsa\_p17}),
+    so $\alpha_4\ge 109/120 = 0.908333\dots$ strictly surpasses the optimal undirected
+    single-prime Ruzsa exponent ($\log(17^3\cdot 6)/\log(17^4)\approx 0.9081031$).
+  \item \emph{Sixth Powers ($r=6$, \code{sixth\_power\_crt\_allN\_18\_19}):}
+    Using the $10$ pairwise-coprime moduli $(7,\allowbreak 3^2,\allowbreak 2^3,\allowbreak 31,\allowbreak 19,\allowbreak 43,\allowbreak 67,\allowbreak 79,\allowbreak 127,\allowbreak 103)$ with chain lengths
+    $(6,\allowbreak 8,\allowbreak 7,\allowbreak 15,\allowbreak 10,\allowbreak 18,\allowbreak 22,\allowbreak 24,\allowbreak 31,\allowbreak 26)$, exponents $(18,\allowbreak 15,\allowbreak 16,\allowbreak 12,\allowbreak 14,\allowbreak 11,\allowbreak 10,\allowbreak 10,\allowbreak 9,\allowbreak 9)$, and $B=15^{12}$,
+    there exists $Q>0$ such that for all $N\ge 1$ there is a $6$th-power-difference-free
+    $T\subseteq [0,N)$ with $N^{18}\le (Q\cdot |T|)^{19}$ ($\alpha_6\ge 18/19 = 0.947368\dots$).
+  \item \emph{Cubes ($r=3$, \code{cubic\_composite\_91\_allN\_137\_159}):}
+    The $14$-element undirected cube-difference-free subset modulo squarefree $91=7\cdot 13$
+    yields $\forall N\ge 1,\ \exists T\subseteq [0,N)$ cube-difference-free with
+    $N^{137}\le (115934\cdot |T|)^{159}$ ($\alpha_3\ge 137/159 = 0.861635\dots$).
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 2: Universal Karp Potential Duality and $7r_4(N)\le 4N+16$}
+
+Let $r_k(N)$ denote the maximum cardinality of a $k$-AP-free subset $A\subseteq [0,N)$, and
+let $\beta_k(D)$ denote the maximum asymptotic density of a binary sequence avoiding all
+$k$-APs with common difference $d\in \{1,\dots,D\}$. By Karp's cycle-mean
+duality~\cite{karp1978characterization} on the $W=(k-1)D$-bit de~Bruijn transition graph,
+any rational upper bound $\beta_k(D)\le p/q$ is witnessed by a potential $h$ on valid windows
+such that $q\cdot b + h(s') - h(s)\le p$ along every legal bit emission $b\in\{0,1\}$.
+
+\begin{theorem}[Universal Rolling-Window Karp Dual, \code{karp\_dual\_implies\_rk\_allN}]
+Let $k\ge 2$, $D\ge 1$, $W=(k-1)D$, and let $\mathrm{code}:\N\to\N$ encode a self-inductive
+set of valid states ($\mathrm{code}(s)>0$, with $h(s):=\mathrm{code}(s)-1$) satisfying
+$\mathrm{code}(0)=h_0+1$ and, for every valid $s<2^W$:
+\begin{itemize}
+  \item $s_0 := (2s)\bmod 2^W$ is valid and $h(s_0)\le h(s)+p$;
+  \item whenever pushing $1$ creates no $k$-AP of step $d\in\{1,\dots,D\}$ ending at bit $0$,
+    $s_1 := (2s+1)\bmod 2^W$ is valid and $q + h(s_1)\le h(s)+p$.
+\end{itemize}
+Then for every $N\ge 0$ and every $k$-AP-free $A\subseteq [0,N)$,
+\[
+  q\cdot |A| \le p\cdot N + h_0.
+\]
+\end{theorem}
+
+Packing all $32{,}768$ $15$-bit states ($12{,}903$ valid, $h(0)=16$, $\mathrm{osc}=16$) into
+$1{,}024$ five-bit-packed $160$-bit leaves (\code{DFlowK4D5Data.lean}) and verifying all $32$
+blocks of $1{,}024$ states in pure Lean kernel without \code{native\_decide}, we obtain:
+
+\begin{theorem}[Sharp $k=4, D=5$ Karp Dual and Multi-Step Plateaus]
+\label{thm:dflow}
+\leavevmode
+\begin{enumerate}
+  \item \emph{All-$N$ $4$-AP Bound:}
+    By \code{r4\_allN\_le\_4\_div\_7\_plus\_16}, every $4$-AP-free subset $A\subseteq [0,N)$
+    ($N\ge 0$) satisfies
+    \[
+      7\cdot |A| \le 4N + 16.
+    \]
+    This strictly improves the prior formal linear bound $29r_4(N)\le 17N+29$ in both slope
+    ($4/7\approx 0.571429 < 0.586207\approx 17/29$) and additive constant ($16<29$).
+  \item \emph{Exact Plateaus} (\code{beta4\_D5\_D6\_exact\_4\_div\_7},
+    \code{beta3\_plateau\_4\_to\_8\_exact}, and
+    \code{beta5\_plateau\_1\_to\_4\_exact}):
+    Matching periodic witnesses \code{0111010} ($4$-AP-free for $1\le d\le 6$),
+    \code{100001101} ($3$-AP-free for $1\le d\le 8$), and \code{10111} ($5$-AP-free for
+    $1\le d\le 4$) alongside their Karp duals ($9r_3(N)\le 4N+16$, $5r_5(N)\le 4N+4$) prove
+    exact values $\beta_4(5)=\beta_4(6)=4/7$, $\beta_3(4)=\cdots=\beta_3(8)=4/9$, and
+    $\beta_5(1)=\cdots=\beta_5(4)=4/5$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 3: Pure-Kernel Exact $c_2(\Z/7\Z)=22$ and All-Dimension CRT Supermultiplicativity}
+
+A subset $A\subseteq (\Z/n\Z)^d$ is \emph{$d$-dimensional corner-free} if it contains no
+axis-aligned configuration $(v, v+s e_0, \dots, v+s e_{d-1})$ with $1\le s < n$; let
+$c_d(\Z/n\Z)$ denote the maximum size of such a subset.
+
+\begin{theorem}[All-Dimension Coprime CRT Supermultiplicativity]
+\label{thm:corners-crt}
+For every dimension $d\ge 1$ and all coprime moduli $m,n>1$
+(\code{corners\_crt\_supermultiplicative}),
+\[
+  c_d(\Z/(mn)\Z) \ge c_d(\Z/m\Z)\cdot c_d(\Z/n\Z).
+\]
+\end{theorem}
+
+\begin{theorem}[Exact $2$D Corner Number $c_2(\Z/7\Z)=22$, \code{exact\_corners2d\_z7}]
+$c_2(\Z/7\Z)=22$. Explicitly:
+\begin{enumerate}
+  \item The $22$-point set with $7$-bit row masks $[23, 84, 50, 97, 14, 73, 41]$ is
+    corner-free in $(\Z/7\Z)^2$ (closing the prior $\ge 20$ lower-bound gap).
+  \item Every corner-free $A\subseteq (\Z/7\Z)^2$ has $|A|\le 22$. The proof exploits the
+    $42$-element affine symmetry group $\mathrm{AGL}(1,7)$ acting diagonally on $(\Z/7\Z)^2$,
+    which preserves corner-freeness and cardinality and reduces any maximum-weight row
+    ($w\ge 4$; otherwise $|A|\le 21$) to exactly \emph{five} canonical orbits
+    $\{15, 23, 31, 63, 127\}$. A proved-sound future-row-lookahead branch-and-bound checker
+    (\code{bnbNo23\_sound}) refutes $|A|\ge 23$ in only $798$ total nodes ($359, 397, 40, 1, 1$)
+    inside Lean's pure kernel with zero \code{native\_decide}.
+\end{enumerate}
+Combining $c_2(\Z/7\Z)=22$ with verified witnesses $c_2(\Z/3\Z)\ge 4$ and $c_2(\Z/5\Z)\ge 10$
+via CRT supermultiplicativity immediately yields $c_2(\Z/21\Z)\ge 88$ and
+$c_2(\Z/35\Z)\ge 220$ (\code{corners2d\_crt\_corollaries}).
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 4: Odd-Order Equivalence and the Infinite Non-Abelian Three-Way 3-AP Chasm}
+
+In a finite group $G$ (not necessarily Abelian), three natural non-equivalent definitions of
+$3$-AP-freeness appear in the literature~\cite{sanders2011roth,sabatini2026progression}:
+\begin{itemize}
+  \item \textbf{Sanders--Sabatini (\code{SS3APFree}):} $a,b,c\in A$ and $ac=b^2$ imply $a=b=c$
+    (which forbids distinct elements with equal square, such as distinct involutions).
+  \item \textbf{Right-Progression (\code{Prog3APFree}):} no $x,xg,xg^2\in A$ with $g^2\neq e$.
+  \item \textbf{Distinct-Endpoint Equation (\code{EqNe3APFree}):} no $a,b,c\in A$ with
+    $a\neq c$ and $ac=b^2$.
+\end{itemize}
+Denote their maximum subset sizes by $r_3^{\mathrm{SS}}(G)$, $r_3^{\mathrm{prog}}(G)$, and
+$r_3^{\mathrm{eq}\neq}(G)$.
+
+\begin{theorem}[Lagrange Power Theorem \& Universal Odd-Order Equivalence]
+\label{thm:odd-order}
+For every finite group $G$ of order $n$ (\code{FinGroup n}), every $x\in G$ satisfies
+$x^n=e$ (\code{finGroup\_pow\_order\_eq\_e}, proved via left-coset exhaustion without Mathlib).
+Consequently, whenever $n$ is odd, $a^2=b^2\Rightarrow a=(a^2)^{(n+1)/2}=(b^2)^{(n+1)/2}=b$
+(\code{odd\_order\_sq\_injective}), and therefore
+\[
+  \mathrm{SS3APFree}(G,A) \iff \mathrm{EqNe3APFree}(G,A)
+  \qquad (\text{\code{odd\_order\_ss\_iff\_eqne}}).
+\]
+\end{theorem}
+
+In stark contrast to odd-order groups, the dihedral family $D_{2m}$ ($|D_{2m}|=2m$) exhibits
+a permanent asymptotic separation among all three definitions:
+
+\begin{theorem}[Infinite All-$m\ge 3$ Dihedral Three-Way Chasm]
+\label{thm:dihedral-chasm}
+For every integer $m\ge 3$ on $D_{2m}=\langle a,b\mid a^m=b^2=1,\ ba=a^{-1}b\rangle$:
+\begin{enumerate}
+  \item \emph{Sanders--Sabatini (\code{dihedral\_ss\_le\_one\_plus\_r3\_zm}):}
+    Every \code{SS3APFree} subset contains at most one reflection and has a $3$-AP-free
+    rotation slice in $\Z/m\Z$, so $r_3^{\mathrm{SS}}(D_{2m})\le 1+r_3(\Z/m\Z)=o(m)$.
+  \item \emph{Right-Progressions (\code{dihedral\_prog\_iff\_two\_slices}):}
+    Because every reflection satisfies $g^2=e$, $A\subseteq D_{2m}$ is \code{Prog3APFree}
+    if and only if \emph{both} its rotation slice and its reflection slice are $3$-AP-free in
+    $\Z/m\Z$. Consequently,
+    \[
+      r_3^{\mathrm{prog}}(D_{2m}) = 2\cdot r_3(\Z/m\Z)
+    \]
+    holds \emph{exactly} for every $m\ge 3$.
+  \item \emph{Distinct-Endpoint Linear Density} (\code{dihedral\_eqne\_ge\_m\_plus\_one} and
+    \code{dihedral\_even\_eqne\_ge\_m\_plus\_two}):
+    Every element of $S=\{e\}\cup b\langle a\rangle$ (and of
+    $S_{\mathrm{even}}=\{e,a^{m/2}\}\cup b\langle a\rangle$ for even $m\ge 4$) satisfies
+    $y^2=e$, whereas every distinct pair $x\neq z$ satisfies $xz\neq e$. Hence
+    \[
+      r_3^{\mathrm{eq}\neq}(D_{2m}) \ge
+      \begin{cases}
+        m+1 & \text{for all } m\ge 3,\\
+        m+2 & \text{for all even } m\ge 4,
+      \end{cases}
+    \]
+    maintaining permanent linear density $>1/2$ across the entire dihedral family!
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:nonabelian} records our kernel-checked $39$-witness classification across all
+$13$ non-Abelian groups of orders $6$ through $21$ (\code{nonabelian\_13\_groups\_witnesses}),
+together with our pure-kernel exact upper bounds on $D_6, D_8, Q_8$
+(\code{exact\_order\_6\_and\_8\_three\_way}) and exact $r_3^{\mathrm{prog}}(D_6..D_{18})$
+(\code{dihedral\_prog\_exact\_D6\_to\_D18}). Note in particular the odd-order Frobenius group
+$F_{21}=\Z/7\Z\rtimes\Z/3\Z$, which collapses to $7=7=7$ in agreement with
+Theorem~\ref{thm:odd-order}.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-way non-Abelian 3-AP sizes across $13$ groups ($|G|=6..21$). Starred entries
+  ($^*$) have both lower and upper bounds kernel-checked in Lean~4.36.0; all $39$ lower-bound
+  witnesses are kernel-checked in Lean and all $39$ upper bounds are verified by exhaustive
+  branch-and-bound in Python.}
+\label{tab:nonabelian}
+\small
+\begin{tabular}{@{}lcccc|lcccc@{}}
+\toprule
+Group $G$ & $|G|$ & $r_3^{\mathrm{SS}}$ & $r_3^{\mathrm{prog}}$ & $r_3^{\mathrm{eq}\neq}$ &
+Group $G$ & $|G|$ & $r_3^{\mathrm{SS}}$ & $r_3^{\mathrm{prog}}$ & $r_3^{\mathrm{eq}\neq}$ \\
+\midrule
+$D_6\cong S_3$ & $6$  & $2^*$ & $4^*$ & $4^*$ & $D_{16}$       & $16$ & $3$   & $8^*$ & $10$  \\
+$D_8$          & $8$  & $2^*$ & $4^*$ & $6^*$ & $Q_{16}$       & $16$ & $3$   & $6$   & $10$  \\
+$Q_8$          & $8$  & $2^*$ & $4^*$ & $6^*$ & $\mathrm{SD}_{16}$ & $16$ & $3$ & $6$ & $6$ \\
+$D_{10}$       & $10$ & $3^*$ & $4^*$ & $6$   & $M_{16}$       & $16$ & $4$   & $8$   & $8$   \\
+$D_{12}$       & $12$ & $3$   & $8^*$ & $8$   & $D_{18}$       & $18$ & $4$   & $8^*$ & $10$  \\
+$Q_{12}$       & $12$ & $3$   & $4$   & $6$   & $F_{21}$ (odd) & $21$ & $7$   & $7$   & $7$   \\
+$D_{14}$       & $14$ & $4^*$ & $6^*$ & $8$   &                &      &       &       &       \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Verification Architecture and AI Assistance Disclosure}
+
+The Lean~4.36.0 suite \code{Wave9Sovereign} compiles cleanly with zero external dependencies,
+zero \code{sorry} in all proof modules, zero \code{admit}, zero \code{native\_decide}, zero
+\code{maxHeartbeats}/\code{maxRecDepth} overrides, and zero custom axioms. Every theorem in
+\code{Challenge.lean} (\code{C1}--\code{C12}) is discharged in \code{Solution.lean}, replayed
+by \code{lake env leanchecker --fresh Wave9Sovereign} and \code{leanchecker --fresh Solution},
+audited by \code{VerifyAxioms.lean} strictly within \code{[propext, Classical.choice, Quot.sound]}
+(with automated README parity checking via \code{scripts/check\_readme\_axioms.py}), and
+independently cross-checked by the AST-audited zero-float, zero-\code{ast.Div} integer oracle
+\code{scripts/verify\_wave9.py}, which also executes a live negative kernel tamper test.
+
+\medskip
+\noindent\textbf{AI Assistance Disclosure (CRediT).}
+Alexander Stephen Donahue directed problem selection, verification standards, statement
+auditing, and publication integrity, using AI research and formalization assistants (Google
+Antigravity / Gemini) to aid computational certificate discovery, Lean~4 proof engineering,
+and LaTeX drafting. Every mathematical proof claimed as formally verified is independently
+certified by the Lean~4.36.0 kernel and \code{leanchecker --fresh}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

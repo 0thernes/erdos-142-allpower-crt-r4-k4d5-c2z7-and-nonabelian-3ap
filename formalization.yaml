@@ -1,0 +1,24 @@
+schema_version: "1.0"
+id: "erdos-142-allpower-crt-r4-k4d5-c2z7-and-nonabelian-3ap"
+title: "All-Power Ranked CRT Lower Bounds, Exact k=4 D=5 Karp Potential Duals (7 r4(N) <= 4N + 16), Exact 2D Corners c2(Z/7Z) = 22, and the Infinite Non-Abelian Three-Way 3-AP Chasm in Zero-Mathlib Lean 4"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+toolchain: "leanprover/lean4:v4.36.0"
+mathlib: false
+license_code: "Apache-2.0"
+license_docs: "CC-BY-4.0"
+challenge_file: "Challenge.lean"
+solution_file: "Solution.lean"
+verify_axioms_file: "VerifyAxioms.lean"
+permitted_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+epistemic_boundaries:
+  erdos_142_status: "OPEN ($10,000 prize remains unsolved)"
+  grand_mega_atlas_retired: 0
+  peer_reviewed: false
+  ai_assisted: true
